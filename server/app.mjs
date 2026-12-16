@@ -3,9 +3,17 @@ import { rateLimit } from "express-rate-limit";
 import path from "node:path";
 import { timingSafeEqual } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { readFile } from "node:fs/promises";
 import { createStore, ApiError } from "./store.mjs";
 import { createSessions, loadPassword, verifyPassword } from "./auth.mjs";
 import { todayInBrazil, isMenuDate } from "../shared/menu.mjs";
+import {
+  publicPages,
+  adminPage,
+  missingPage,
+  normalizePagePath,
+} from "../shared/pages.mjs";
+import { pageDocument } from "./page-document.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export async function createApp({
@@ -16,6 +24,7 @@ export async function createApp({
   trustProxy = false,
   now = () => new Date(),
   serveFrontend = true,
+  frontendDir = path.join(root, "dist"),
   dev = false,
   port = 4173,
 } = {}) {
@@ -162,25 +171,42 @@ export async function createApp({
       app.use(vite.middlewares);
       app.locals.closeVite = () => vite.close();
     } else {
-      app.use(express.static(path.join(root, "dist"), { index: false }));
-      app.get(/^\/(?!api(?:\/|$)).*/, (_req, res) =>
-        res.sendFile(path.join(root, "dist/index.html")),
-      );
+      app.use(express.static(frontendDir, { index: false, redirect: false }));
+      app.get(/^\/(?!api(?:\/|$)).*/, async (req, res) => {
+        const route = normalizePagePath(req.path);
+        const metadata = route === "/admin" ? adminPage : publicPages[route];
+        if (metadata && req.path !== route) return res.redirect(301, route);
+        const template = await readFile(
+          path.join(frontendDir, "index.html"),
+          "utf8",
+        );
+        res.set("Cache-Control", "no-cache");
+        if (!metadata) res.status(404).set("X-Robots-Tag", "noindex, nofollow");
+        res
+          .type("html")
+          .send(
+            pageDocument(
+              template,
+              metadata || missingPage,
+              metadata && route !== "/admin" && publicOrigin
+                ? publicOrigin + route
+                : "",
+            ),
+          );
+      });
     }
   }
   app.use((error, _req, res, _next) => {
     const status = error.status || 500;
     if (status >= 500) console.error("Falha no servidor:", error.message);
-    res
-      .status(status)
-      .json({
-        error:
-          status >= 500
-            ? "Não foi possível salvar ou carregar o cardápio. Tente novamente."
-            : error.type === "entity.parse.failed"
-              ? "Dados inválidos."
-              : error.message,
-      });
+    res.status(status).json({
+      error:
+        status >= 500
+          ? "Não foi possível salvar ou carregar o cardápio. Tente novamente."
+          : error.type === "entity.parse.failed"
+            ? "Dados inválidos."
+            : error.message,
+    });
   });
   return app;
 }

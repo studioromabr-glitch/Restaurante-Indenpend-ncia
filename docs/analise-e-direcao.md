@@ -62,3 +62,9 @@ Fontes auxiliares: [Restaurant Guru](https://restaurantguru.com/Restaurante-Inde
 6. Dúvidas: cardápio, retirada, almoço no local e consulta sobre ingredientes.
 
 O fluxo de pedido prepara uma mensagem com interesse, quantidade e observações e abre o WhatsApp. A confirmação comercial fica com a equipe. Uma etapa posterior pode incluir cardápio atualizável e painel administrativo quando houver uma rotina definida de atualização.
+
+## Direção atual: site com páginas próprias
+
+Após a primeira proposta, o cliente solicitou o cardápio com atualização pelo próprio restaurante e a transformação da landing page em um site com páginas independentes. O painel e a publicação diária já estão implementados, e a estrutura atual usa cinco endereços públicos: Início, Cardápio do dia, Nossa história, Marmitex e Contato.
+
+A apresentação foi reformulada com fundo creme, texto escuro, verde oliva, detalhes discretos em dourado e títulos editoriais. Fotografias retangulares substituem os grandes recortes em arco. A marca original continua no cabeçalho e na história. A página inicial ficou mais curta e orienta para os conteúdos, em vez de reunir todas as seções. Cada página tem título, descrição, navegação e conteúdo próprios. As fotos continuam identificadas como ilustrativas.

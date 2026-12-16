@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, mkdir, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { createApp } from "./app.mjs";
 import { createStore } from "./store.mjs";
 import { priceToCents, todayInBrazil } from "../shared/menu.mjs";
+import { publicPages, adminPage, missingPage } from "../shared/pages.mjs";
 
 const password = "senha-exclusiva-dos-testes-2026";
 const example = (date = "2026-12-16", priceCents = 2490) => ({
@@ -23,14 +24,20 @@ const example = (date = "2026-12-16", priceCents = 2490) => ({
     },
   ],
 });
-async function fixture(t) {
+async function fixture(t, { frontendTemplate } = {}) {
   const prefix = path.join(os.tmpdir(), "indep-menu-");
   const dataDir = await mkdtemp(prefix);
+  const frontendDir = path.join(dataDir, "frontend-fixture");
+  if (frontendTemplate) {
+    await mkdir(frontendDir);
+    await writeFile(path.join(frontendDir, "index.html"), frontendTemplate);
+  }
   let clock = new Date("2026-12-16T15:00:00Z");
   const app = await createApp({
     dataDir,
     adminPassword: password,
-    serveFrontend: false,
+    serveFrontend: Boolean(frontendTemplate),
+    frontendDir,
     now: () => clock,
   });
   const server = app.listen(0, "127.0.0.1");
@@ -131,6 +138,29 @@ test("autenticação, cookie seguro para JavaScript, origem, CSRF e encerramento
     200,
   );
   assert.equal((await f.request("/api/admin/menu")).status, 401);
+});
+
+test("páginas públicas abrem diretamente com títulos próprios; endereço inexistente retorna 404", async (t) => {
+  const f = await fixture(t, {
+    frontendTemplate:
+      '<!doctype html><html lang="pt-BR"><head><title>Original</title><meta name="description" content="original"/><meta property="og:title" content="original"/><meta property="og:description" content="original"/></head><body><div id="root"></div></body></html>',
+  });
+  for (const [url, metadata] of Object.entries(publicPages)) {
+    const response = await f.request(url);
+    assert.equal(response.status, 200, url);
+    const html = await response.text();
+    assert.ok(html.includes(`<title>${metadata.title}</title>`), url);
+    assert.ok(html.includes(metadata.description), url);
+  }
+  const admin = await f.request("/admin");
+  assert.equal(admin.headers.get("x-robots-tag"), "noindex, nofollow");
+  assert.ok((await admin.text()).includes(adminPage.title));
+  const notFound = await f.request("/pagina-inexistente");
+  assert.equal(notFound.status, 404);
+  assert.ok((await notFound.text()).includes(missingPage.title));
+  const slash = await f.request("/contato/", { redirect: "manual" });
+  assert.equal(slash.status, 301);
+  assert.equal(slash.headers.get("location"), "/contato");
 });
 
 test("rascunho não vaza; publicação é compartilhada e persiste ao reabrir o armazenamento", async (t) => {

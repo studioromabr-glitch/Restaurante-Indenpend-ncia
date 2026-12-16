@@ -2,6 +2,8 @@
 
 Site do Restaurante Independência, em Valinhos, com cardápio diário no próprio site e painel protegido para a equipe atualizar pratos e preços sem editar código.
 
+O site tem cinco páginas com endereços próprios e navegação por links: **Início** (`/`), **Cardápio do dia** (`/cardapio`), **Nossa história** (`/nossa-historia`), **Marmitex** (`/marmitex`) e **Contato** (`/contato`). O visual usa fundo creme, verde oliva, títulos editoriais e fotografia em blocos retangulares. Cada página tem conteúdo e metadados próprios; endereços inexistentes retornam uma página 404.
+
 ## Abrir localmente
 
 Requer Node.js 24 ou superior.
@@ -51,11 +53,15 @@ Para gerar um novo acesso por arquivo, execute `npm run acesso:gerar` e reinicie
 
 ## Estrutura
 
-- `src/main.jsx`: página institucional e fluxo de consulta pelo WhatsApp.
+- `src/main.jsx`: seleção das páginas e metadados da interface.
+- `src/pages/`: conteúdo separado de Início, Cardápio, História, Marmitex, Contato e página 404.
+- `src/Layout.jsx`: cabeçalho, menu com página atual, rodapé e acesso ao pedido.
+- `src/components/OrderDialog.jsx`: fluxo de consulta pelo WhatsApp.
 - `src/DailyMenu.jsx`: cardápio público, preços, categorias e disponibilidade.
 - `src/Admin.jsx`: login, editor e prévia.
 - `server/`: autenticação, API e persistência.
 - `shared/menu.mjs`: validação de datas e conversão monetária compartilhadas.
+- `shared/pages.mjs`: endereços, títulos e descrições das páginas, usados no frontend e no servidor.
 - `public/`: logo original, fotos ilustrativas, fontes locais e licenças.
 
 A análise da marca e das referências está em [docs/analise-e-direcao.md](docs/analise-e-direcao.md); a origem das fotos e os prompts estão em [docs/assets.md](docs/assets.md).
@@ -68,5 +74,7 @@ npm run build
 ```
 
 Os testes verificam autenticação, origem e CSRF, publicação, privacidade do rascunho, persistência, conflitos entre janelas, preços em centavos, retirada reversível e mudança de dia. A interface também foi conferida no navegador, incluindo a edição e a prévia no celular. Veja [docs/validacao.md](docs/validacao.md).
+
+O servidor atende diretamente as páginas públicas e devolve título e descrição específicos para cada endereço. Links antigos da landing page, como `/#cardapio-do-dia`, são encaminhados à página correspondente. O painel continua em `/admin`.
 
 Ainda é necessário o restaurante cadastrar seus pratos e preços reais e confirmar horários, condições do buffet e retirada. As fotografias institucionais continuam identificadas como ilustrativas.

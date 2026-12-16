@@ -390,7 +390,7 @@ export default function Admin() {
         </a>
         <div>
           <a
-            href="/#cardapio-do-dia"
+            href="/cardapio"
             target="_blank"
             rel="noopener noreferrer"
             className="text-button"

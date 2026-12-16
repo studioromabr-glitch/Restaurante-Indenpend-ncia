@@ -46,3 +46,13 @@ A conferência no navegador usou um servidor isolado, com dados explicitamente i
 No celular de 390 pixels foram verificadas a prévia, as abas Editar/Prévia, a largura sem rolagem horizontal, a cópia do último cardápio e a programação para o dia seguinte. O agendamento preservou a publicação de hoje. Os preços fictícios não foram cadastrados no armazenamento da prévia principal.
 
 O build de produção passou. A hospedagem ainda não foi definida, portanto não foi implantado o servidor em um provedor externo. As instruções de implantação e a necessidade de volume persistente estão em `docs/hospedagem.md`. O Dockerfile não foi executado por ausência do Docker neste ambiente.
+
+## Reformulação com páginas próprias
+
+A landing page foi reorganizada em Início (`/`), Cardápio (`/cardapio`), Nossa história (`/nossa-historia`), Marmitex (`/marmitex`) e Contato (`/contato`), com conteúdo separado em componentes de página. Os links carregam o endereço da página correspondente; o menu indica a página atual e as páginas internas têm caminho de navegação.
+
+Oito testes passaram, incluindo o novo teste de abertura direta das páginas, títulos e descrições próprios no HTML, proteção de indexação do painel, normalização da barra final e resposta 404 para endereços inexistentes. Os testes anteriores do cardápio e da autenticação continuam passando.
+
+No navegador foram conferidos o layout desktop de 1280 pixels, o menu e todas as páginas em 390 pixels e páginas internas em 320 pixels, sem rolagem horizontal nas telas verificadas. Também foram testados o recarregamento de `/cardapio`, a indicação da página atual, o redirecionamento do antigo `/#cardapio-do-dia`, a abertura do diálogo de pedido e o fechamento por Escape. A página de história não contém as seções da antiga landing page. A página inicial contém apenas apresentação e acessos às demais páginas.
+
+O visual passou a usar fundo creme, verde oliva, títulos grandes, fotografia retangular e navegação compartilhada. A logo original, os dados comerciais, a API, os arquivos privados e os preços cadastrados não foram substituídos. O build passou e não foram observados erros de execução na navegação pública conferida.
