@@ -1,0 +1,269 @@
+.daily-menu-panel--live {
+  display: block;
+}
+.daily-menu-intro {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.daily-menu-intro > .daily-menu-copy {
+  flex: 1;
+}
+.daily-menu-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8f3e6;
+  border: 1px solid #d8c9a9;
+  padding: 10px 13px;
+  border-radius: 3px;
+  color: #897044;
+  font-size: 10px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.daily-menu-body {
+  margin-top: 27px;
+  border-top: 1px solid #d8c9a9;
+  padding-top: 24px;
+}
+.daily-published-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.daily-published-heading h3 {
+  font-size: 28px;
+  letter-spacing: -0.3px;
+}
+.daily-published-heading > span {
+  font-size: 9px;
+  color: #8c7a5c;
+}
+.daily-menu-note {
+  font-size: 13px;
+  color: #817157;
+  line-height: 1.8;
+  margin-top: 12px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.daily-filters {
+  margin-top: 23px;
+}
+.daily-dishes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 35px;
+}
+.daily-dish {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 25px 0;
+  border-bottom: 1px solid #d8c9a9;
+  min-width: 0;
+}
+.daily-dish-content {
+  min-width: 0;
+}
+.daily-dish .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.daily-dish h3 {
+  font-size: 29px;
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.daily-dish p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #7d705b;
+  margin-top: 10px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.daily-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  color: #64794c;
+  margin-top: 14px;
+}
+.daily-availability.is-unavailable {
+  background: #e3d8c4;
+  padding: 4px 8px;
+  color: #8b6e45;
+  border-radius: 3px;
+}
+.daily-dish--unavailable .daily-dish-content {
+  opacity: 0.6;
+}
+.daily-dish-order {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.daily-dish-order > strong {
+  font: 500 30px/1.3 var(--serif);
+  color: #735831;
+  white-space: nowrap;
+}
+.daily-dish-order .text-button {
+  font-size: 11px;
+  border-bottom: 0;
+}
+.daily-menu-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 25px;
+}
+.daily-menu-bottom > p {
+  font-size: 10px;
+  color: #8d7b5e;
+  line-height: 1.8;
+  max-width: 520px;
+}
+.daily-menu-bottom > .text-button {
+  font-size: 11px;
+  flex-shrink: 0;
+  border-bottom: 0;
+}
+.daily-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 26px 20px 32px;
+  min-height: 180px;
+  color: #9c8254;
+}
+.daily-empty h3 {
+  font-size: 31px;
+  line-height: 1.2;
+  color: #6f5936;
+  max-width: 500px;
+}
+.daily-empty p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #86765b;
+  max-width: 510px;
+}
+.daily-empty .text-button {
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .daily-menu-intro {
+    flex-wrap: wrap;
+  }
+  .daily-menu-date {
+    margin-left: 84px;
+  }
+  .daily-dishes {
+    gap: 0 26px;
+  }
+  .daily-dish h3 {
+    font-size: 27px;
+  }
+  .daily-dish-order > strong {
+    font-size: 26px;
+  }
+  .daily-dish {
+    gap: 18px;
+  }
+  .daily-menu-bottom {
+    align-items: flex-start;
+  }
+  .daily-menu-bottom > .text-button {
+    font-size: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .daily-menu-intro {
+    gap: 18px;
+  }
+  .daily-menu-intro > .daily-menu-copy {
+    flex-basis: 100%;
+  }
+  .daily-menu-date {
+    margin-left: 0;
+    font-size: 10px;
+    white-space: normal;
+    line-height: 1.7;
+  }
+  .daily-menu-panel--live {
+    padding: 25px 20px;
+  }
+  .daily-menu-body {
+    padding-top: 20px;
+    margin-top: 24px;
+  }
+  .daily-published-heading h3 {
+    font-size: 28px;
+  }
+  .daily-published-heading > span {
+    font-size: 8px;
+    white-space: nowrap;
+  }
+  .daily-menu-note {
+    font-size: 12px;
+  }
+  .daily-dishes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .daily-dish {
+    gap: 15px;
+    padding-block: 23px;
+  }
+  .daily-dish h3 {
+    font-size: 27px;
+  }
+  .daily-dish p {
+    font-size: 12px;
+  }
+  .daily-dish-order > strong {
+    font-size: 27px;
+  }
+  .daily-dish-order .text-button {
+    font-size: 12px;
+  }
+  .daily-dish .eyebrow {
+    font-size: 7px;
+  }
+  .daily-availability {
+    font-size: 9px;
+  }
+  .daily-menu-bottom {
+    display: block;
+    margin-top: 23px;
+  }
+  .daily-menu-bottom > p {
+    font-size: 10px;
+  }
+  .daily-menu-bottom > .text-button {
+    margin-top: 14px;
+    font-size: 12px;
+  }
+  .daily-empty {
+    padding: 20px 0 27px;
+  }
+  .daily-empty h3 {
+    font-size: 29px;
+  }
+  .daily-empty p {
+    font-size: 12px;
+  }
+}

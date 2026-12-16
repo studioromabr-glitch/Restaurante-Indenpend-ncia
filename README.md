@@ -1,54 +1,72 @@
 # Restaurante Independência
 
-Primeira versão do site do Restaurante Independência, em Valinhos. React, Vite e CSS, com fontes e imagens servidas pelo próprio projeto.
+Site do Restaurante Independência, em Valinhos, com cardápio diário no próprio site e painel protegido para a equipe atualizar pratos e preços sem editar código.
 
-## Executar
+## Abrir localmente
 
-Requer Node.js 22.12 ou superior.
+Requer Node.js 24 ou superior.
 
 ```sh
 npm ci
-npm run dev
+npm run build
+npm start
 ```
 
-O terminal informa o endereço da prévia local. Para gerar e conferir a versão de produção:
+- Site: http://127.0.0.1:4173/
+- Painel: http://127.0.0.1:4173/admin
+- No primeiro início local, a senha aleatória é salva em `data/ACESSO-PAINEL.local.txt`. A senha não está no código nem no GitHub.
+
+Para desenvolver com atualização automática da interface, use `npm run dev`. O mesmo servidor atende o site e a API. `npm run preview` equivale a iniciar a versão compilada com a API.
+
+## Rotina do restaurante
+
+1. Entre em **Área do restaurante**, no rodapé do site.
+2. Escolha a data e use **Adicionar prato** ou **Usar último cardápio**.
+3. Preencha nomes, descrições, categorias, preços e disponibilidade.
+4. Confira a prévia e clique em **Publicar cardápio**.
+
+Há rascunhos, programação para datas futuras, indicação de esgotado e retirada reversível do cardápio. Os valores aceitam vírgula decimal, como `24,90`. Esse número é somente um exemplo de preenchimento, não um preço confirmado do restaurante.
+
+O site exibe apenas o cardápio publicado para a data atual em **America/Sao_Paulo**. Cardápios futuros entram automaticamente na data escolhida. Sem publicação para hoje, aparece uma mensagem de espera com contato pelo WhatsApp. Não há cardápio fictício pré-publicado.
+
+[Guia de uso do painel](docs/painel-do-cardapio.md).
+
+## Armazenamento e hospedagem
+
+Agora o projeto inclui um backend Express: **publicar somente a pasta `dist` não basta**. É necessário executar `npm start` e manter um diretório persistente para os dados.
+
+- `DATA_DIR/menus.json`: cardápios, rascunhos e revisões, com gravação atômica.
+- `DATA_DIR/admin-password.json`: hash da senha local, quando configurada por arquivo.
+- Sessões em memória: reiniciar o processo pede novo login, preservando os cardápios.
+- Uma instância do servidor por diretório de dados. Faça backup da pasta privada de dados.
+- As atualizações são compartilhadas pelo servidor; não usam `localStorage` ou arquivos exclusivos do navegador.
+
+Como a hospedagem ainda não foi escolhida, a publicação na internet permanece pendente. [Instruções de configuração e implantação](docs/hospedagem.md), incluindo um Dockerfile opcional.
+
+## Configuração
+
+Use `.env.example` como referência. Em produção, configure `NODE_ENV=production`, `PUBLIC_ORIGIN` com o domínio HTTPS, `ADMIN_PASSWORD` com uma senha exclusiva de pelo menos 12 caracteres e `DATA_DIR` em um volume persistente. Não inclua `.env`, credenciais ou dados privados no Git.
+
+Para gerar um novo acesso por arquivo, execute `npm run acesso:gerar` e reinicie o servidor. `ADMIN_PASSWORD`, quando definida no ambiente, tem prioridade sobre o arquivo.
+
+## Estrutura
+
+- `src/main.jsx`: página institucional e fluxo de consulta pelo WhatsApp.
+- `src/DailyMenu.jsx`: cardápio público, preços, categorias e disponibilidade.
+- `src/Admin.jsx`: login, editor e prévia.
+- `server/`: autenticação, API e persistência.
+- `shared/menu.mjs`: validação de datas e conversão monetária compartilhadas.
+- `public/`: logo original, fotos ilustrativas, fontes locais e licenças.
+
+A análise da marca e das referências está em [docs/analise-e-direcao.md](docs/analise-e-direcao.md); a origem das fotos e os prompts estão em [docs/assets.md](docs/assets.md).
+
+## Verificação
 
 ```sh
+npm test
 npm run build
-npm run preview
 ```
 
-Publique o diretório `dist` em uma hospedagem estática. Não há backend nem variáveis de ambiente obrigatórias.
+Os testes verificam autenticação, origem e CSRF, publicação, privacidade do rascunho, persistência, conflitos entre janelas, preços em centavos, retirada reversível e mudança de dia. A interface também foi conferida no navegador, incluindo a edição e a prévia no celular. Veja [docs/validacao.md](docs/validacao.md).
 
-## O que está pronto
-
-- Página adaptada para celular, tablet e desktop, preservando a logo fornecida.
-- Cardápio do dia em destaque na abertura, no menu e em uma seção própria, com consulta das opções de hoje pelo WhatsApp.
-- Sabores com filtros por categoria e botões de consulta.
-- Formulário de preferências em diálogo acessível, com quantidade e observações.
-- Abertura do WhatsApp com mensagem preenchida. O site não envia mensagens automaticamente, confirma pedidos, processa pagamentos ou promete entrega.
-- Links de telefone, Instagram e Google Maps, menu móvel e perguntas frequentes.
-- Imagens WebP, carregamento tardio nas imagens abaixo da primeira tela, fontes locais, suporte a movimento reduzido e navegação por teclado.
-
-## Editar conteúdo
-
-- Contato, links, textos e pratos: `src/main.jsx` (objetos `business` e `dishes`).
-- Cores, tipografia e apresentação responsiva: `src/styles.css`.
-- Metadados e título: `index.html`.
-- Logo original e fotos: `public/images/`.
-- Estudo de identidade, referências e conferência das informações: [docs/analise-e-direcao.md](docs/analise-e-direcao.md).
-- Origem das imagens e prompts utilizados: [docs/assets.md](docs/assets.md).
-
-## Informações a completar para a versão definitiva
-
-1. Confirmar a grade semanal e o horário de abertura. Fontes públicas divergem entre 9h30 e 10h; a página usa somente “almoço até as 14h”.
-2. Receber o cardápio atual, preços, tamanhos e regras do marmitex. As opções visuais não são apresentadas como estoque ou cardápio de hoje.
-3. Confirmar as modalidades do buffet, eventual entrega, taxas, área atendida e meios de pagamento.
-4. Substituir as fotos ilustrativas geradas por fotos aprovadas dos pratos e do ambiente. Solicitar a logo em vetor ou alta resolução.
-5. Definir domínio e completar URL canônica, imagem de compartilhamento com URL absoluta e dados estruturados após a validação comercial.
-
-Os arquivos estáticos funcionam sem cookies de análise, rastreadores, mapa incorporado ou formulário que armazene dados. O desenho da localização é ilustrativo; o botão de rota abre a busca pelo endereço real no Google Maps.
-
-## Validação
-
-A primeira versão foi conferida com build de produção e inspeção no navegador. Os detalhes dos testes estão em [docs/validacao.md](docs/validacao.md).
+Ainda é necessário o restaurante cadastrar seus pratos e preços reais e confirmar horários, condições do buffet e retirada. As fotografias institucionais continuam identificadas como ilustrativas.

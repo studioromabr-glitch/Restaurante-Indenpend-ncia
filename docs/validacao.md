@@ -36,3 +36,13 @@ A revisão usa o navegador disponível nesta sessão e não substitui testes em 
 ## Destaque do cardápio do dia
 
 Após a confirmação do cliente de que há um cardápio diário, foram adicionados uma seção própria e acessos na abertura, na navegação e no rodapé. O botão da seção consulta o cardápio de hoje pelo WhatsApp. Foram conferidos o build, a navegação até `#cardapio-do-dia`, a mensagem e o número no link de consulta e a apresentação em desktop e celular de 390 pixels, sem rolagem horizontal.
+
+## Cardápio no site e painel de edição
+
+O destaque foi substituído por um cardápio com dados vindos da API. O backend armazena pratos e preços por data e mantém rascunhos privados. Nesta etapa, sete testes automatizados passaram, cobrindo autenticação, cookie HttpOnly/SameSite, origem e CSRF, encerramento de sessão, gravação e leitura persistente, publicação para visitantes sem login, validação monetária, conflito de revisão, rascunho separado da publicação, retirada reversível, virada de data em São Paulo e limite de tentativas de login.
+
+A conferência no navegador usou um servidor isolado, com dados explicitamente identificados como demonstrativos. Foram cadastrados dois pratos, salvo um rascunho, publicada a lista, alterado um preço e marcado um item esgotado. O site exibiu os valores alterados e desabilitou o pedido do item esgotado. A consulta de um prato abriu o diálogo com seu nome e preço nas observações. Nenhuma mensagem foi enviada.
+
+No celular de 390 pixels foram verificadas a prévia, as abas Editar/Prévia, a largura sem rolagem horizontal, a cópia do último cardápio e a programação para o dia seguinte. O agendamento preservou a publicação de hoje. Os preços fictícios não foram cadastrados no armazenamento da prévia principal.
+
+O build de produção passou. A hospedagem ainda não foi definida, portanto não foi implantado o servidor em um provedor externo. As instruções de implantação e a necessidade de volume persistente estão em `docs/hospedagem.md`. O Dockerfile não foi executado por ausência do Docker neste ambiente.

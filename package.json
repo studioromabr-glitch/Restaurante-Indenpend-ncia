@@ -1,14 +1,22 @@
 {
   "name": "restaurante-independencia",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "node --env-file-if-exists=.env server/index.mjs --dev",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "node --env-file-if-exists=.env server/index.mjs",
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "test": "node --test server/menu.test.mjs",
+    "acesso:gerar": "node --env-file-if-exists=.env server/reset-password.mjs"
   },
   "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "lucide-react": "^1.93.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

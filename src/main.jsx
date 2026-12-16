@@ -1,10 +1,9 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  CalendarDays,
   ChevronDown,
   Clock3,
   CookingPot,
@@ -23,6 +22,9 @@ import {
   X,
 } from "lucide-react";
 import "./styles.css";
+import DailyMenu from "./DailyMenu";
+
+const Admin = lazy(() => import("./Admin"));
 
 const business = {
   name: "Restaurante Independência",
@@ -401,34 +403,7 @@ function App() {
           </div>
         </div>
 
-        <section
-          id="cardapio-do-dia"
-          className="daily-menu-section"
-          aria-labelledby="daily-menu-title"
-        >
-          <div className="wrap daily-menu-panel">
-            <div className="daily-menu-icon" aria-hidden="true">
-              <CalendarDays size={32} strokeWidth={1.3} />
-            </div>
-            <div className="daily-menu-copy">
-              <span className="eyebrow">CARDÁPIO DO DIA</span>
-              <h2 id="daily-menu-title">
-                Todo dia, <em>um novo sabor.</em>
-              </h2>
-              <p>
-                Cada dia, uma seleção de pratos com o nosso tempero caseiro.
-                Consulte as opções e os valores de hoje e escolha seu almoço.
-              </p>
-            </div>
-            <div className="daily-menu-action">
-              <ExternalLink className="button button--dark" href={todayLink}>
-                <MessageCircle size={18} /> Consultar cardápio do dia
-                <ArrowUpRight size={17} />
-              </ExternalLink>
-              <span>Peça o cardápio de hoje pelo WhatsApp.</span>
-            </div>
-          </div>
-        </section>
+        <DailyMenu todayLink={todayLink} onOrder={openOrder} />
 
         <section
           id="sabores"
@@ -470,9 +445,9 @@ function App() {
                   ),
                 )}
               </div>
-              <ExternalLink className="text-button" href={todayLink}>
-                Consultar cardápio de hoje <ArrowUpRight size={17} />
-              </ExternalLink>
+              <a className="text-button" href="#cardapio-do-dia">
+                Ver cardápio de hoje <ArrowUpRight size={17} />
+              </a>
             </div>
             <div className="dish-grid" aria-live="polite" aria-atomic="true">
               {shownDishes.map((dish) => (
@@ -513,8 +488,8 @@ function App() {
             <div className="menu-note">
               <Leaf size={16} />
               <p>
-                Nosso cardápio varia a cada dia. Consulte as opções e os valores
-                com a equipe. <span>Imagens ilustrativas.</span>
+                Veja os pratos e preços de hoje no cardápio do dia acima.
+                <span> Imagens ilustrativas.</span>
               </p>
             </div>
           </div>
@@ -718,9 +693,11 @@ function App() {
                   <ChevronDown size={19} />
                 </summary>
                 <p>
-                  Nosso cardápio muda diariamente. Chame a equipe pelo WhatsApp
-                  (19) 3869-6000 para conhecer os pratos disponíveis e os
-                  valores do dia.
+                  Os pratos e preços de hoje aparecem na seção{" "}
+                  <a href="#cardapio-do-dia">Cardápio do dia</a>. A equipe
+                  atualiza as opções diariamente. Se o cardápio ainda não
+                  estiver publicado, fale com a gente pelo WhatsApp (19)
+                  3869-6000.
                 </p>
               </details>
               <details>
@@ -788,6 +765,7 @@ function App() {
         </div>
         <div className="wrap footer-bottom">
           <span>© {new Date().getFullYear()} Restaurante Independência.</span>
+          <a href="/admin">Área do restaurante</a>
           <span>
             Desde 1991, à mesa com você. <Heart size={12} />
           </span>
@@ -810,6 +788,12 @@ function App() {
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <App />
+    {/^\/admin\/?$/.test(window.location.pathname) ? (
+      <Suspense fallback={<p className="admin-loading">Abrindo o painel…</p>}>
+        <Admin />
+      </Suspense>
+    ) : (
+      <App />
+    )}
   </React.StrictMode>,
 );
