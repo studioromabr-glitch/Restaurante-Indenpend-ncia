@@ -7,6 +7,7 @@ import MenuPage from "./pages/Menu";
 import Story from "./pages/Story";
 import Marmitex from "./pages/Marmitex";
 import Contact from "./pages/Contact";
+import Drinks from "./pages/Drinks";
 import NotFound from "./pages/NotFound";
 import {
   publicPages,
@@ -22,6 +23,7 @@ const components = {
   "/nossa-historia": Story,
   "/marmitex": Marmitex,
   "/contato": Contact,
+  "/bebidas": Drinks,
 };
 const legacyLinks = {
   "#inicio": "/",
@@ -43,7 +45,7 @@ function Website() {
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", metadata.description);
   }, [metadata]);
-  const onOrder = (dish = "") => setOrder({ dish });
+  const onOrder = (dish = "", type = "Marmitex") => setOrder({ dish, type });
   return (
     <Layout
       path={path}

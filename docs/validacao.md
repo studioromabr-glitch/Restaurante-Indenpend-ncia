@@ -64,3 +64,13 @@ A revisão seguinte trouxe café escuro, dourado, creme e terracota, a partir da
 O build de produção passou. No navegador foram conferidas as cinco páginas em desktop e em 390 pixels, incluindo os links do menu móvel. Em 320 pixels foram conferidas Início, Cardápio e Contato. As larguras medidas ficaram dentro da área disponível; a abertura, as margens e a galeria também foram conferidas visualmente. A janela de pedido abriu e fechou por Escape, e não foram encontrados erros no console observado. A configuração temporária da largura foi removida ao finalizar.
 
 O painel aberto pelo usuário não foi recarregado nem editado nesta revisão. O backend e os arquivos privados de dados não foram alterados.
+
+## Mapa integrado e página de Bebidas
+
+O mapa foi conferido no navegador: carregou o marcador e a ficha do Restaurante Independência na Av. Independência, 114, em Valinhos. A política de conteúdo permite o iframe de `https://www.google.com`, mantendo as demais restrições. Os botões de rota usam o endereço do restaurante, e o mapa permanece acompanhado de um link externo de acesso.
+
+Foi adicionada a página `/bebidas`, com navegação no cabeçalho, no rodapé e na página inicial, título e descrição próprios. As quatro opções iniciais autorizadas pelo usuário aparecem sem preços ou estoque confirmado. A consulta de Sucos abriu a janela com tipo **Bebidas**, quantidade e observação correspondentes.
+
+Uma instalação isolada em outra porta foi usada para conferir a publicação: duas bebidas fictícias apareceram com os preços de teste, o prato de comida ficou fora da página de Bebidas e a bebida esgotada teve o pedido desabilitado. Pedir uma bebida preencheu o tipo, o nome e o preço na janela. Esses dados não foram cadastrados no armazenamento principal, e nenhuma mensagem foi enviada.
+
+O build de produção e os oito testes automatizados passaram, incluindo abertura direta de todas as seis páginas e metadados. Início e Bebidas foram conferidos em desktop e em 390 e 320 pixels, com largura dentro da área disponível. O mapa também carregou no celular; a configuração de largura foi removida ao terminar. Não foram observados erros de execução nas páginas verificadas. A prévia local foi reiniciada para carregar a nova rota e a permissão de iframe; o painel do usuário não foi recarregado ou editado.

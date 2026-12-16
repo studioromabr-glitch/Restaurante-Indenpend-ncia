@@ -26,6 +26,14 @@ Não representam pratos fotografados no estabelecimento. A página informa que s
 
 > Use case: photorealistic-natural. Asset type: illustrative food photograph for Brazilian traditional lunch restaurant website card. Landscape 3:2, close-up 45 degree angle of a generous shallow cream ceramic bowl with a fresh simple Brazilian salad: green lettuce, tomato wedges, grated carrot, cucumber slices, thin red onion, olive oil glistening lightly. Rustic warm brown wooden table, soft natural side window light, few naturally scattered herbs, honest simple everyday lunch, fresh colors and realistic texture. No people, no hands, no branding, no text, no watermark.
 
+## Fotografia de bebidas
+
+`public/images/bebidas.webp` foi gerada pela ferramenta integrada `image_gen` em 16/12/2026 e convertida para WebP com FFmpeg, preservando a composição. A imagem é ilustrativa e não confirma a disponibilidade dos produtos. O original foi preservado em `C:/Users/rapha/.codex/generated_images/01a27f43-7be6-71a0-9e47-b17eb6a18b49/exec-6e11f347-412a-4ab5-b1ce-66295e68eece.png`.
+
+### Prompt final: bebidas
+
+> Use case: photorealistic-natural. Asset type: illustrative editorial photograph for the drinks page of a traditional Brazilian lunch restaurant website. Landscape 3:2. A beautiful simple table scene: a clear glass of orange juice with tiny natural condensation droplets, another clear glass of chilled water, a small plain unbranded glass bottle, a cut fresh orange at the side, folded cream linen and a subtle glimpse of a lunch plate softly out of focus at the far back. Rustic warm espresso brown wooden table, soft natural side window light, honey gold highlights and warm terracotta tones, honest appetizing everyday Brazilian family lunch atmosphere. Close 45 degree angle, main glasses centered, realistic glass reflections, tactile natural textures. No people, no hands, no branding, no visible text, no logos, no watermark. This is illustrative imagery, not a photo of a real restaurant or a statement of confirmed product availability.
+
 ## Fontes e ícones
 
 Cormorant Garamond e DM Sans foram obtidas do Google Fonts e são servidas localmente, com licenças SIL Open Font License em `public/fonts/`. Não há solicitação ao Google Fonts durante a navegação. Os ícones são do pacote `lucide-react`, distribuído sob licença ISC.

@@ -14,6 +14,12 @@ O painel fica em `/admin`. Também é possível abri-lo pelo link **Área do res
 
 Os pratos e os preços ficam visíveis no próprio site. O botão de pedido continua o atendimento pelo WhatsApp, levando o nome e o valor do prato na consulta. A equipe confirma o pedido e a disponibilidade.
 
+## Publicar bebidas
+
+Use **Adicionar prato** também para cadastrar uma bebida e escolha a categoria **Bebidas**. Preencha nome, descrição, preço e disponibilidade e publique o cardápio. Esses itens aparecem automaticamente na página **Bebidas**, com os mesmos valores e indicação de esgotado. Os demais pratos não aparecem nessa página.
+
+A publicação vale para a data escolhida. Ao usar **Usar último cardápio**, as bebidas também são copiadas; confira seus preços e disponibilidade junto com os pratos. Sem bebidas publicadas para hoje, a página mostra opções iniciais sob consulta (água mineral, refrigerantes, sucos e cervejas), sem preços ou estoque confirmado. A lista inicial ainda precisa da confirmação do restaurante.
+
 ## Facilitar o próximo dia
 
 Escolha a data e clique em **Usar último cardápio**. O painel copia a publicação mais recente anterior à data escolhida. Ajuste os pratos e os preços e publique novamente. A cópia começa com os pratos disponíveis; revise o que realmente será oferecido.

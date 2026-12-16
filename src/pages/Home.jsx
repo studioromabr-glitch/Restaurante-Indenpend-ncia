@@ -5,10 +5,12 @@ import {
   CalendarDays,
   Clock3,
   CookingPot,
+  GlassWater,
   MapPin,
   ShoppingBag,
 } from "lucide-react";
-import { BrandRibbon } from "../Layout";
+import { BrandRibbon, ExternalLink } from "../Layout";
+import { business } from "../content";
 
 export default function Home({ onOrder }) {
   return (
@@ -138,18 +140,67 @@ export default function Home({ onOrder }) {
           </a>
         </div>
       </section>
-      <div className="home-address shell">
+      <a className="home-drinks-callout shell" href="/bebidas">
+        <GlassWater size={36} strokeWidth={1.2} aria-hidden="true" />
+        <div>
+          <span className="eyebrow">PARA ACOMPANHAR</span>
+          <h2>
+            Um brinde <em>à sua pausa.</em>
+          </h2>
+        </div>
         <span>
-          <MapPin size={20} />
-          <span>
-            Estamos no coração de Valinhos.
-            <strong>Av. Independência, 114 · Centro</strong>
-          </span>
+          Conheça as bebidas <ArrowUpRight size={20} />
         </span>
-        <a href="/contato" className="text-button">
-          Planeje sua visita <ArrowRight size={18} />
-        </a>
-      </div>
+      </a>
+      <section
+        className="home-location shell"
+        aria-labelledby="home-location-title"
+      >
+        <div className="home-location-copy">
+          <span className="eyebrow">
+            <MapPin size={15} /> NO CORAÇÃO DE VALINHOS
+          </span>
+          <h2 id="home-location-title">
+            O caminho é curto.
+            <br />
+            <em>A mesa é sua.</em>
+          </h2>
+          <p>
+            Venha fazer uma pausa com gosto de casa. Esperamos você no Centro de
+            Valinhos.
+          </p>
+          <address>
+            Av. Independência, 114 · Centro
+            <br />
+            Valinhos – SP · CEP 13276-030
+          </address>
+          <span className="location-lunch">
+            <Clock3 size={15} /> Almoço até as 14h
+          </span>
+          <div className="home-location-actions">
+            <ExternalLink href={business.maps} className="button button--olive">
+              Traçar rota <ArrowUpRight size={18} />
+            </ExternalLink>
+            <a href="/contato" className="text-button">
+              Planeje sua visita <ArrowRight size={17} />
+            </a>
+          </div>
+        </div>
+        <div className="home-location-map">
+          <iframe
+            title="Localização do Restaurante Independência na Av. Independência, 114, Valinhos"
+            src={business.mapsEmbed}
+            width="720"
+            height="500"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+          <ExternalLink className="map-open-link" href={business.maps}>
+            Abrir no Google Maps <ArrowUpRight size={15} />
+          </ExternalLink>
+        </div>
+      </section>
     </>
   );
 }

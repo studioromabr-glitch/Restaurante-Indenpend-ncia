@@ -57,7 +57,7 @@ export async function createApp({
     if (!dev)
       res.set(
         "Content-Security-Policy",
-        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
       );
     if (production) res.set("Strict-Transport-Security", "max-age=31536000");
     if (req.path.startsWith("/admin") || req.path.startsWith("/api/admin"))

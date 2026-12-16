@@ -17,6 +17,12 @@ export const publicPages = {
     description:
       "Conheça a história do Restaurante Independência: mais de 30 anos de comida caseira e encontros à mesa em Valinhos.",
   },
+  "/bebidas": {
+    label: "Bebidas",
+    title: "Bebidas para acompanhar seu almoço | Restaurante Independência",
+    description:
+      "Confira as bebidas para acompanhar o almoço no Restaurante Independência. Consulte opções, disponibilidade e valores com a equipe em Valinhos.",
+  },
   "/marmitex": {
     label: "Marmitex",
     title: "Marmitex e almoço caseiro | Restaurante Independência",

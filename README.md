@@ -2,7 +2,7 @@
 
 Site do Restaurante Independência, em Valinhos, com cardápio diário no próprio site e painel protegido para a equipe atualizar pratos e preços sem editar código.
 
-O site tem cinco páginas com endereços próprios e navegação por links: **Início** (`/`), **Cardápio do dia** (`/cardapio`), **Nossa história** (`/nossa-historia`), **Marmitex** (`/marmitex`) e **Contato** (`/contato`). O visual combina café escuro, dourado e creme da logo original com o terracota das publicações do restaurante. A marca aparece em destaque, acompanhada de fotografias ilustrativas, molduras e detalhes de talheres. Cada página tem conteúdo e metadados próprios; endereços inexistentes retornam uma página 404.
+O site tem seis páginas com endereços próprios e navegação por links: **Início** (`/`), **Cardápio do dia** (`/cardapio`), **Nossa história** (`/nossa-historia`), **Bebidas** (`/bebidas`), **Marmitex** (`/marmitex`) e **Contato** (`/contato`). O visual combina café escuro, dourado e creme da logo original com o terracota das publicações do restaurante. A marca aparece em destaque, acompanhada de fotografias ilustrativas, molduras e detalhes de talheres. Cada página tem conteúdo e metadados próprios; endereços inexistentes retornam uma página 404. A página inicial inclui um mapa integrado do Google Maps com o marcador do restaurante e links de rota.
 
 ## Abrir localmente
 
@@ -31,6 +31,8 @@ Há rascunhos, programação para datas futuras, indicação de esgotado e retir
 
 O site exibe apenas o cardápio publicado para a data atual em **America/Sao_Paulo**. Cardápios futuros entram automaticamente na data escolhida. Sem publicação para hoje, aparece uma mensagem de espera com contato pelo WhatsApp. Não há cardápio fictício pré-publicado.
 
+Na página **Bebidas**, os itens publicados para hoje com a categoria **Bebidas** aparecem com preço e disponibilidade. Enquanto não houver esses itens publicados, a página mostra água mineral, refrigerantes, sucos e cervejas como opções iniciais sob consulta, conforme autorizado pelo cliente, sem marcas ou preços inventados. Confirme a seleção com o restaurante antes da publicação definitiva.
+
 [Guia de uso do painel](docs/painel-do-cardapio.md).
 
 ## Armazenamento e hospedagem
@@ -54,7 +56,8 @@ Para gerar um novo acesso por arquivo, execute `npm run acesso:gerar` e reinicie
 ## Estrutura
 
 - `src/main.jsx`: seleção das páginas e metadados da interface.
-- `src/pages/`: conteúdo separado de Início, Cardápio, História, Marmitex, Contato e página 404.
+- `src/pages/`: conteúdo separado de Início, Cardápio, História, Bebidas, Marmitex, Contato e página 404.
+- `src/components/DrinkSuggestions.jsx`: opções iniciais de bebidas sob consulta, usadas quando não há bebidas publicadas para hoje.
 - `src/Layout.jsx`: cabeçalho, menu com página atual, rodapé e acesso ao pedido.
 - `src/brand.css`: aplicação da identidade visual sobre a estrutura responsiva de `src/styles.css`.
 - `src/components/OrderDialog.jsx`: fluxo de consulta pelo WhatsApp.

@@ -1,9 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, MessageCircle, Minus, Plus, X } from "lucide-react";
 import { whatsappLink } from "../content";
-export default function OrderDialog({ initialDish, onClose }) {
+export default function OrderDialog({
+  initialDish,
+  initialType = "Marmitex",
+  onClose,
+}) {
   const dialog = useRef(null);
-  const [type, setType] = useState("Marmitex");
+  const [type, setType] = useState(initialType);
   const [quantity, setQuantity] = useState(1);
   const [notes, setNotes] = useState(
     initialDish ? `Tenho interesse em ${initialDish}.` : "",
@@ -62,9 +66,14 @@ export default function OrderDialog({ initialDish, onClose }) {
             <option>Marmitex</option>
             <option>Prato feito</option>
             <option>Buffet no restaurante</option>
+            <option>Bebidas</option>
             <option>Informações sobre o cardápio</option>
           </select>
-          <label htmlFor="order-quantity">Para quantas pessoas?</label>
+          <label htmlFor="order-quantity">
+            {type === "Bebidas"
+              ? "Qual a quantidade?"
+              : "Para quantas pessoas?"}
+          </label>
           <div className="quantity-control">
             <button
               type="button"

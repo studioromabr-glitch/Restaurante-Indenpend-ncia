@@ -65,8 +65,10 @@ O fluxo de pedido prepara uma mensagem com interesse, quantidade e observações
 
 ## Direção atual: site com páginas próprias
 
-Após a primeira proposta, o cliente solicitou o cardápio com atualização pelo próprio restaurante e a transformação da landing page em um site com páginas independentes. O painel e a publicação diária já estão implementados, e a estrutura atual usa cinco endereços públicos: Início, Cardápio do dia, Nossa história, Marmitex e Contato.
+Após a primeira proposta, o cliente solicitou o cardápio com atualização pelo próprio restaurante e a transformação da landing page em um site com páginas independentes. O painel e a publicação diária já estão implementados, e a estrutura atual usa seis endereços públicos: Início, Cardápio do dia, Nossa história, Bebidas, Marmitex e Contato.
 
 A apresentação atual reforça o café, o dourado e o creme da logo, junto ao terracota visto nos cardápios do Instagram. A marca original ganhou tamanho no cabeçalho e presença no rodapé. A abertura usa fotografia em destaque, composição com uma segunda foto e um cartão terracota; uma faixa dourada reforça a tradição. Os cabeçalhos internos usam fundos quentes e talheres decorativos, enquanto o cardápio mantém a leitura em fundo claro e ganhou uma galeria ilustrativa da cozinha.
 
 A página inicial orienta para os conteúdos, em vez de reunir todas as seções. Cada página mantém título, descrição, navegação e conteúdo próprios. As fotos continuam identificadas como ilustrativas. A reformulação visual não alterou o armazenamento, as publicações nem o fluxo de atualização diária.
+
+A página inicial agora apresenta o Google Maps integrado ao lado do endereço e dos acessos à rota. Bebidas segue o mesmo tratamento de café, dourado e terracota, com fotografia ilustrativa própria. A pedido do cliente, água mineral, refrigerantes, sucos e cervejas aparecem inicialmente sob consulta, até confirmar a seleção real. Quando a equipe publica itens na categoria Bebidas, a página passa a mostrar somente essas bebidas, seus preços e sua disponibilidade para o dia.

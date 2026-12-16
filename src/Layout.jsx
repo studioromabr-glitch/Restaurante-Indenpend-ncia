@@ -244,7 +244,13 @@ export default function Layout({ path, children, onOrder, order, onClose }) {
       >
         <MessageCircle size={24} />
       </button>
-      {order && <OrderDialog initialDish={order.dish} onClose={onClose} />}
+      {order && (
+        <OrderDialog
+          initialDish={order.dish}
+          initialType={order.type}
+          onClose={onClose}
+        />
+      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   CalendarDays,
+  GlassWater,
   Check,
   Clock3,
   MessageCircle,
@@ -11,6 +12,7 @@ import {
 import { formatMenuDate, formatPrice, todayInBrazil } from "../shared/menu.mjs";
 import { menuRequest } from "./menu-api";
 import "./daily-menu.css";
+import DrinkSuggestions from "./components/DrinkSuggestions";
 
 export function MenuItems({ menu, onOrder, preview = false }) {
   const [category, setCategory] = useState("Todos");
@@ -76,7 +78,10 @@ export function MenuItems({ menu, onOrder, preview = false }) {
                   className="text-button"
                   disabled={!item.available}
                   onClick={() =>
-                    onOrder(`${item.name} — ${formatPrice(item.priceCents)}`)
+                    onOrder(
+                      `${item.name} — ${formatPrice(item.priceCents)}`,
+                      item.category === "Bebidas" ? "Bebidas" : undefined,
+                    )
                   }
                   aria-label={`Pedir ${item.name}`}
                 >
@@ -91,7 +96,7 @@ export function MenuItems({ menu, onOrder, preview = false }) {
   );
 }
 
-export default function DailyMenu({ todayLink, onOrder }) {
+export default function DailyMenu({ todayLink, onOrder, drinksOnly = false }) {
   const [state, setState] = useState({ loading: true, data: null, error: "" });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -142,26 +147,51 @@ export default function DailyMenu({ todayLink, onOrder }) {
       document.removeEventListener("visibilitychange", visible);
     };
   }, [attempt]);
-  const menu = state.data?.status === "published" ? state.data : null;
+  const published = state.data?.status === "published" ? state.data : null;
+  const drinkItems =
+    published?.items.filter((item) => item.category === "Bebidas") || [];
+  const menu = drinksOnly
+    ? drinkItems.length
+      ? { ...published, items: drinkItems }
+      : null
+    : published;
+  const titleId = drinksOnly ? "drinks-menu-title" : "daily-menu-title";
+  const MenuIcon = drinksOnly ? GlassWater : CalendarDays;
   return (
     <section
-      id="cardapio-do-dia"
+      id={drinksOnly ? "bebidas-do-dia" : "cardapio-do-dia"}
       className="daily-menu-section"
-      aria-labelledby="daily-menu-title"
+      aria-labelledby={titleId}
     >
       <div className="wrap daily-menu-panel daily-menu-panel--live">
         <div className="daily-menu-intro">
           <div className="daily-menu-icon" aria-hidden="true">
-            <CalendarDays size={32} strokeWidth={1.3} />
+            <MenuIcon size={32} strokeWidth={1.3} />
           </div>
           <div className="daily-menu-copy">
-            <span className="eyebrow">FRESQUINHO, DO JEITO QUE VOCÊ GOSTA</span>
-            <h2 id="daily-menu-title">
-              O cardápio <em>de hoje.</em>
+            <span className="eyebrow">
+              {drinksOnly
+                ? "UM COMPLEMENTO PARA A SUA PAUSA"
+                : "FRESQUINHO, DO JEITO QUE VOCÊ GOSTA"}
+            </span>
+            <h2 id={titleId}>
+              {drinksOnly ? (
+                <>
+                  Bebidas para <em>acompanhar.</em>
+                </>
+              ) : (
+                <>
+                  O cardápio <em>de hoje.</em>
+                </>
+              )}
             </h2>
-            <p>Escolha seu prato e leve o nosso tempero para o seu dia.</p>
+            <p>
+              {drinksOnly
+                ? "Escolha a companhia do seu almoço."
+                : "Escolha seu prato e leve o nosso tempero para o seu dia."}
+            </p>
           </div>
-          {state.data?.date && (
+          {state.data?.date && (!drinksOnly || menu) && (
             <span className="daily-menu-date">
               <Clock3 size={15} />
               {formatMenuDate(state.data.date)}
@@ -176,7 +206,11 @@ export default function DailyMenu({ todayLink, onOrder }) {
           {state.loading && (
             <div className="daily-empty">
               <Utensils size={24} />
-              <p>Preparando o cardápio para você…</p>
+              <p>
+                {drinksOnly
+                  ? "Consultando as bebidas para você…"
+                  : "Preparando o cardápio para você…"}
+              </p>
             </div>
           )}
           {state.error && (
@@ -193,7 +227,10 @@ export default function DailyMenu({ todayLink, onOrder }) {
               </button>
             </div>
           )}
-          {!state.loading && !state.error && !menu && (
+          {!state.loading && !state.error && !menu && drinksOnly && (
+            <DrinkSuggestions onOrder={onOrder} />
+          )}
+          {!state.loading && !state.error && !menu && !drinksOnly && (
             <div className="daily-empty">
               <Utensils size={27} strokeWidth={1.4} />
               <h3>O cardápio de hoje está sendo preparado.</h3>
@@ -206,10 +243,12 @@ export default function DailyMenu({ todayLink, onOrder }) {
           {menu && (
             <>
               <div className="daily-published-heading">
-                <h3>{menu.title}</h3>
+                <h3>{drinksOnly ? "Bebidas de hoje" : menu.title}</h3>
                 <span>Preços em reais</span>
               </div>
-              {menu.note && <p className="daily-menu-note">{menu.note}</p>}
+              {menu.note && !drinksOnly && (
+                <p className="daily-menu-note">{menu.note}</p>
+              )}
               <MenuItems menu={menu} onOrder={onOrder} />
             </>
           )}
@@ -218,7 +257,9 @@ export default function DailyMenu({ todayLink, onOrder }) {
           <p>
             {menu
               ? "Cardápio válido para a data acima. A equipe confirma o pedido e a disponibilidade."
-              : "Comida caseira e o carinho de sempre."}
+              : drinksOnly
+                ? "Marcas, sabores e valores são confirmados no atendimento."
+                : "Comida caseira e o carinho de sempre."}
           </p>
           <a
             className="text-button"
