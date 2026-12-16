@@ -23,6 +23,7 @@ Publique o diretório `dist` em uma hospedagem estática. Não há backend nem v
 ## O que está pronto
 
 - Página adaptada para celular, tablet e desktop, preservando a logo fornecida.
+- Cardápio do dia em destaque na abertura, no menu e em uma seção própria, com consulta das opções de hoje pelo WhatsApp.
 - Sabores com filtros por categoria e botões de consulta.
 - Formulário de preferências em diálogo acessível, com quantidade e observações.
 - Abertura do WhatsApp com mensagem preenchida. O site não envia mensagens automaticamente, confirma pedidos, processa pagamentos ou promete entrega.

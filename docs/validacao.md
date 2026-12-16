@@ -32,3 +32,7 @@ Nenhuma mensagem foi enviada ao restaurante. A validação do WhatsApp terminou 
 ## Limites desta revisão
 
 A revisão usa o navegador disponível nesta sessão e não substitui testes em aparelhos físicos, Safari e demais navegadores. Não foi feita auditoria completa de conformidade WCAG. A tabela de pratos, os preços, o horário de abertura e as condições comerciais ainda dependem da confirmação do restaurante, conforme o README e a análise.
+
+## Destaque do cardápio do dia
+
+Após a confirmação do cliente de que há um cardápio diário, foram adicionados uma seção própria e acessos na abertura, na navegação e no rodapé. O botão da seção consulta o cardápio de hoje pelo WhatsApp. Foram conferidos o build, a navegação até `#cardapio-do-dia`, a mensagem e o número no link de consulta e a apresentação em desktop e celular de 390 pixels, sem rolagem horizontal.

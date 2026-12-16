@@ -513,6 +513,106 @@ h1 em {
   font-size: 12px;
   color: #b09359;
 }
+.daily-menu-section {
+  padding-top: 56px;
+}
+.daily-menu-panel {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 25px;
+  padding: 32px;
+  background: #eee7d6;
+  border: 1px solid #d8c9a9;
+  border-radius: 4px;
+}
+.daily-menu-icon {
+  width: 66px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b89a64;
+  border-radius: 36px 36px 3px 3px;
+  color: #866638;
+}
+.daily-menu-copy .eyebrow {
+  font-size: 8px;
+  margin-bottom: 10px;
+}
+.daily-menu-copy h2 {
+  font-size: 39px;
+  letter-spacing: -0.8px;
+}
+.daily-menu-copy p {
+  font-size: 13px;
+  color: #776b58;
+  line-height: 1.8;
+  margin-top: 12px;
+  max-width: 500px;
+}
+.daily-menu-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.daily-menu-action .button {
+  font-size: 12px;
+  gap: 10px;
+  padding-inline: 18px;
+}
+.daily-menu-action > span {
+  font-size: 10px;
+  color: #776b58;
+}
+@media (max-width: 1000px) {
+  .daily-menu-panel {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .daily-menu-icon {
+    width: 60px;
+    height: 76px;
+  }
+  .daily-menu-action {
+    grid-column: 2;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 700px) {
+  .daily-menu-section {
+    padding-top: 36px;
+  }
+  .daily-menu-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 25px 22px;
+  }
+  .daily-menu-icon {
+    width: 48px;
+    height: 58px;
+  }
+  .daily-menu-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+  .daily-menu-copy h2 {
+    font-size: 38px;
+  }
+  .daily-menu-action {
+    grid-column: 1;
+    align-items: stretch;
+  }
+  .daily-menu-action .button {
+    font-size: 12px;
+    padding-inline: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .daily-menu-action > span {
+    text-align: center;
+  }
+}
 .section-heading {
   display: flex;
   justify-content: space-between;

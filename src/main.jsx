@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  CalendarDays,
   ChevronDown,
   Clock3,
   CookingPot,
@@ -272,8 +273,8 @@ function App() {
             className={`navigation ${mobileMenu ? "is-open" : ""}`}
             aria-label="Navegação principal"
           >
-            <a href="#sabores" onClick={closeMenu}>
-              Nosso cardápio
+            <a href="#cardapio-do-dia" onClick={closeMenu}>
+              Cardápio do dia
             </a>
             <a href="#historia" onClick={closeMenu}>
               Nossa história
@@ -329,8 +330,8 @@ function App() {
                 caseira, mesa farta e o carinho de sempre.
               </p>
               <div className="hero-actions">
-                <a className="button button--gold" href="#sabores">
-                  Ver nossos sabores <ArrowRight size={18} />
+                <a className="button button--gold" href="#cardapio-do-dia">
+                  Ver cardápio do dia <ArrowRight size={18} />
                 </a>
                 <button
                   className="text-button text-button--light"
@@ -399,6 +400,35 @@ function App() {
             <span>Desde 1991</span>
           </div>
         </div>
+
+        <section
+          id="cardapio-do-dia"
+          className="daily-menu-section"
+          aria-labelledby="daily-menu-title"
+        >
+          <div className="wrap daily-menu-panel">
+            <div className="daily-menu-icon" aria-hidden="true">
+              <CalendarDays size={32} strokeWidth={1.3} />
+            </div>
+            <div className="daily-menu-copy">
+              <span className="eyebrow">CARDÁPIO DO DIA</span>
+              <h2 id="daily-menu-title">
+                Todo dia, <em>um novo sabor.</em>
+              </h2>
+              <p>
+                Cada dia, uma seleção de pratos com o nosso tempero caseiro.
+                Consulte as opções e os valores de hoje e escolha seu almoço.
+              </p>
+            </div>
+            <div className="daily-menu-action">
+              <ExternalLink className="button button--dark" href={todayLink}>
+                <MessageCircle size={18} /> Consultar cardápio do dia
+                <ArrowUpRight size={17} />
+              </ExternalLink>
+              <span>Peça o cardápio de hoje pelo WhatsApp.</span>
+            </div>
+          </div>
+        </section>
 
         <section
           id="sabores"
@@ -742,6 +772,7 @@ function App() {
           </div>
           <div className="footer-links">
             <span className="eyebrow">PUXE UMA CADEIRA</span>
+            <a href="#cardapio-do-dia">Cardápio do dia</a>
             <a href="#sabores">Nosso cardápio</a>
             <a href="#historia">Nossa história</a>
             <a href="#visite">Como chegar</a>
