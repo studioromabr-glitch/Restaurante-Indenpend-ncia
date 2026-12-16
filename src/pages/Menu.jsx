@@ -49,7 +49,7 @@ export default function MenuPage({ onOrder }) {
         </div>
         <div className="kitchen-gallery-grid">
           {[
-            { src: "comida-caseira.webp", label: "Da panela" },
+            { src: "comida-caseira.webp", label: "Sabor de casa" },
             { src: "frango-grelhado.webp", label: "Grelhados" },
             { src: "salada.webp", label: "Saladas" },
           ].map((photo) => (
