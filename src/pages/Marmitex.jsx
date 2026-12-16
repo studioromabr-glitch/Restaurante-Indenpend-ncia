@@ -5,49 +5,51 @@ import { Breadcrumb, NextPage } from "../Layout";
 export default function Marmitex({ onOrder }) {
   return (
     <>
-      <section className="takeaway-page shell">
-        <Breadcrumb current="Marmitex" />
-        <div className="takeaway-hero">
-          <div>
-            <span className="eyebrow">O SEU DIA PEDE PRATICIDADE</span>
-            <h1>
-              Nosso tempero,
-              <br />
-              <em>no seu dia.</em>
-            </h1>
-            <p>
-              O almoço do Independência também pode ir com você. Escolha entre
-              as opções do dia e combine seu marmitex com a nossa equipe.
-            </p>
-            <div className="takeaway-actions">
-              <button
-                className="button button--olive"
-                onClick={() => onOrder()}
-              >
-                <MessageCircle size={18} /> Consultar marmitex{" "}
-                <ArrowUpRight size={18} />
-              </button>
-              <a href="/cardapio" className="text-button">
-                Ver cardápio do dia <ArrowUpRight size={16} />
-              </a>
+      <div className="takeaway-brand-band">
+        <section className="takeaway-page shell">
+          <Breadcrumb current="Marmitex" />
+          <div className="takeaway-hero">
+            <div>
+              <span className="eyebrow">O SEU DIA PEDE PRATICIDADE</span>
+              <h1>
+                Nosso tempero,
+                <br />
+                <em>no seu dia.</em>
+              </h1>
+              <p>
+                O almoço do Independência também pode ir com você. Escolha entre
+                as opções do dia e combine seu marmitex com a nossa equipe.
+              </p>
+              <div className="takeaway-actions">
+                <button
+                  className="button button--olive"
+                  onClick={() => onOrder()}
+                >
+                  <MessageCircle size={18} /> Consultar marmitex{" "}
+                  <ArrowUpRight size={18} />
+                </button>
+                <a href="/cardapio" className="text-button">
+                  Ver cardápio do dia <ArrowUpRight size={16} />
+                </a>
+              </div>
+              <span className="takeaway-footnote">
+                <Check size={15} /> Retirada combinada diretamente com a equipe.
+              </span>
             </div>
-            <span className="takeaway-footnote">
-              <Check size={15} /> Retirada combinada diretamente com a equipe.
-            </span>
+            <figure>
+              <img
+                src="/images/frango-grelhado.webp"
+                width="1536"
+                height="1024"
+                alt="Imagem ilustrativa de frango grelhado com arroz, feijão, batatas e salada"
+              />
+              <figcaption>
+                Comida caseira para fazer parte do seu dia. Imagem ilustrativa.
+              </figcaption>
+            </figure>
           </div>
-          <figure>
-            <img
-              src="/images/frango-grelhado.webp"
-              width="1536"
-              height="1024"
-              alt="Imagem ilustrativa de frango grelhado com arroz, feijão, batatas e salada"
-            />
-            <figcaption>
-              Comida caseira para fazer parte do seu dia. Imagem ilustrativa.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+        </section>
+      </div>
       <section className="takeaway-how shell">
         <div>
           <span className="eyebrow">É SIMPLES ASSIM</span>

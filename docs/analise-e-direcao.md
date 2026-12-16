@@ -6,16 +6,16 @@ Estudo de 16 de dezembro de 2026, a partir da logo, da captura de Instagram e do
 
 A logo combina fundo café quase preto, dourado envelhecido e lettering creme. O círculo cria a sensação de selo; os talheres e os traços curvos remetem à mesa e à cozinha tradicional. A inscrição “Desde 1991” reforça a continuidade do negócio. O nome escrito à mão transmite proximidade; a linha secundária em caixa alta dá estrutura e tradição.
 
-A captura do Instagram mostra aplicações mais quentes, com vermelho terroso, fotos de comida e categorias como marmitex, saladas e sugestão do chef. Existe uma oportunidade de uniformizar essas peças em torno da própria logo. No site, o dourado é usado nos detalhes, o fundo creme facilita a leitura do cardápio e o café preserva a força da marca. O verde oliva aparece somente como apoio.
+A captura do Instagram mostra aplicações mais quentes, com vermelho terroso, fotos de comida e categorias como marmitex, saladas e sugestão do chef. O site aproxima essas peças da própria logo: o café escuro estrutura a abertura e o rodapé, o dourado destaca a tradição, o terracota dá cor às chamadas e o creme facilita a leitura do cardápio.
 
-| Papel   | Cor       | Uso                                                 |
-| ------- | --------- | --------------------------------------------------- |
-| Café    | `#211A16` | Abertura, rodapé e botões principais em fundo claro |
-| Dourado | `#C8A45B` | Chamadas, selo e pequenos detalhes                  |
-| Creme   | `#F8F5ED` | Conteúdo e áreas de leitura                         |
-| Areia   | `#EFEADE` | História e blocos secundários                       |
-| Oliva   | `#2B3428` | Seção de marmitex                                   |
-| Texto   | `#30271F` | Leitura em fundos claros                            |
+| Papel     | Cor       | Uso                                     |
+| --------- | --------- | --------------------------------------- |
+| Café      | `#211713` | Abertura, cabeçalho e rodapé            |
+| Dourado   | `#D2AE62` | Faixa de tradição, molduras e destaques |
+| Creme     | `#F7EFDF` | Conteúdo e áreas de leitura             |
+| Terracota | `#9B3D29` | Chamadas, cartões e cabeçalhos internos |
+| Areia     | `#EBD7AD` | História e blocos secundários           |
+| Texto     | `#34241D` | Leitura em fundos claros                |
 
 A paleta é uma interpretação visual da imagem, não uma especificação oficial extraída de um manual da marca. A logo recebida tem 250 × 223 pixels: foi preservada, mas deve ser substituída por um arquivo de maior qualidade na entrega definitiva.
 
@@ -32,7 +32,7 @@ As referências têm propostas distintas: pizzaria e cozinha autoral. A adaptaç
 
 ## Posicionamento e tom
 
-Promessa central: comida caseira com história, acessível pela proximidade e pela rotina. Mensagem de abertura: “Tem sabor. Tem história. Tem gosto de casa.”
+Promessa central: comida caseira com história, acessível pela proximidade e pela rotina. Mensagem de abertura: “O sabor que faz parte da sua história.”
 
 Linguagem humana e direta: “Puxe uma cadeira”, “Seu almoço, do seu jeito” e “Da nossa cozinha, com carinho”. O site evita superlativos não comprovados, avaliações inventadas, preços estimados tratados como tabela e promessas de entrega.
 
@@ -61,10 +61,12 @@ Fontes auxiliares: [Restaurant Guru](https://restaurantguru.com/Restaurante-Inde
 5. Visita: endereço, encerramento do almoço, telefone e rota no Google Maps.
 6. Dúvidas: cardápio, retirada, almoço no local e consulta sobre ingredientes.
 
-O fluxo de pedido prepara uma mensagem com interesse, quantidade e observações e abre o WhatsApp. A confirmação comercial fica com a equipe. Uma etapa posterior pode incluir cardápio atualizável e painel administrativo quando houver uma rotina definida de atualização.
+O fluxo de pedido prepara uma mensagem com interesse, quantidade e observações e abre o WhatsApp. A confirmação comercial fica com a equipe. O cardápio atualizável e o painel administrativo já estão implementados, com rascunhos e publicação por data.
 
 ## Direção atual: site com páginas próprias
 
 Após a primeira proposta, o cliente solicitou o cardápio com atualização pelo próprio restaurante e a transformação da landing page em um site com páginas independentes. O painel e a publicação diária já estão implementados, e a estrutura atual usa cinco endereços públicos: Início, Cardápio do dia, Nossa história, Marmitex e Contato.
 
-A apresentação foi reformulada com fundo creme, texto escuro, verde oliva, detalhes discretos em dourado e títulos editoriais. Fotografias retangulares substituem os grandes recortes em arco. A marca original continua no cabeçalho e na história. A página inicial ficou mais curta e orienta para os conteúdos, em vez de reunir todas as seções. Cada página tem título, descrição, navegação e conteúdo próprios. As fotos continuam identificadas como ilustrativas.
+A apresentação atual reforça o café, o dourado e o creme da logo, junto ao terracota visto nos cardápios do Instagram. A marca original ganhou tamanho no cabeçalho e presença no rodapé. A abertura usa fotografia em destaque, composição com uma segunda foto e um cartão terracota; uma faixa dourada reforça a tradição. Os cabeçalhos internos usam fundos quentes e talheres decorativos, enquanto o cardápio mantém a leitura em fundo claro e ganhou uma galeria ilustrativa da cozinha.
+
+A página inicial orienta para os conteúdos, em vez de reunir todas as seções. Cada página mantém título, descrição, navegação e conteúdo próprios. As fotos continuam identificadas como ilustrativas. A reformulação visual não alterou o armazenamento, as publicações nem o fluxo de atualização diária.

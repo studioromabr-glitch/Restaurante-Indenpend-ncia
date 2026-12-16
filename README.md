@@ -2,7 +2,7 @@
 
 Site do Restaurante Independência, em Valinhos, com cardápio diário no próprio site e painel protegido para a equipe atualizar pratos e preços sem editar código.
 
-O site tem cinco páginas com endereços próprios e navegação por links: **Início** (`/`), **Cardápio do dia** (`/cardapio`), **Nossa história** (`/nossa-historia`), **Marmitex** (`/marmitex`) e **Contato** (`/contato`). O visual usa fundo creme, verde oliva, títulos editoriais e fotografia em blocos retangulares. Cada página tem conteúdo e metadados próprios; endereços inexistentes retornam uma página 404.
+O site tem cinco páginas com endereços próprios e navegação por links: **Início** (`/`), **Cardápio do dia** (`/cardapio`), **Nossa história** (`/nossa-historia`), **Marmitex** (`/marmitex`) e **Contato** (`/contato`). O visual combina café escuro, dourado e creme da logo original com o terracota das publicações do restaurante. A marca aparece em destaque, acompanhada de fotografias ilustrativas, molduras e detalhes de talheres. Cada página tem conteúdo e metadados próprios; endereços inexistentes retornam uma página 404.
 
 ## Abrir localmente
 
@@ -56,6 +56,7 @@ Para gerar um novo acesso por arquivo, execute `npm run acesso:gerar` e reinicie
 - `src/main.jsx`: seleção das páginas e metadados da interface.
 - `src/pages/`: conteúdo separado de Início, Cardápio, História, Marmitex, Contato e página 404.
 - `src/Layout.jsx`: cabeçalho, menu com página atual, rodapé e acesso ao pedido.
+- `src/brand.css`: aplicação da identidade visual sobre a estrutura responsiva de `src/styles.css`.
 - `src/components/OrderDialog.jsx`: fluxo de consulta pelo WhatsApp.
 - `src/DailyMenu.jsx`: cardápio público, preços, categorias e disponibilidade.
 - `src/Admin.jsx`: login, editor e prévia.

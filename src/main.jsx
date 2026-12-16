@@ -13,6 +13,7 @@ import {
   missingPage,
   normalizePagePath,
 } from "../shared/pages.mjs";
+import "./brand.css";
 
 const Admin = lazy(() => import("./Admin"));
 const components = {

@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Phone,
   X,
+  UtensilsCrossed,
 } from "lucide-react";
 import { business } from "./content";
 import { publicPages } from "../shared/pages.mjs";
@@ -46,17 +47,41 @@ export function Breadcrumb({ current }) {
 }
 export function PageIntro({ label, title, children, aside }) {
   return (
-    <section className="page-intro shell">
-      <Breadcrumb current={label} />
-      <div className="page-intro-grid">
-        <div>
-          <span className="eyebrow">{label}</span>
-          <h1>{title}</h1>
-          {children && <p>{children}</p>}
+    <div className="page-intro-band">
+      <UtensilsCrossed
+        className="intro-brand-mark"
+        size={240}
+        strokeWidth={0.6}
+        aria-hidden="true"
+      />
+      <section className="page-intro shell">
+        <Breadcrumb current={label} />
+        <div className="page-intro-grid">
+          <div>
+            <span className="eyebrow">{label}</span>
+            <h1>{title}</h1>
+            {children && <p>{children}</p>}
+          </div>
+          {aside && <div className="page-intro-aside">{aside}</div>}
         </div>
-        {aside && <div className="page-intro-aside">{aside}</div>}
+      </section>
+    </div>
+  );
+}
+
+export function BrandRibbon() {
+  return (
+    <div className="brand-ribbon">
+      <div className="shell">
+        <span>Tempero caseiro</span>
+        <UtensilsCrossed size={17} strokeWidth={1.3} aria-hidden="true" />
+        <span>Tradição à mesa</span>
+        <UtensilsCrossed size={17} strokeWidth={1.3} aria-hidden="true" />
+        <span>Desde 1991</span>
+        <UtensilsCrossed size={17} strokeWidth={1.3} aria-hidden="true" />
+        <span>Feito com carinho</span>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -100,7 +125,7 @@ export default function Layout({ path, children, onOrder, order, onClose }) {
           <span>
             <MapPin size={12} /> VALINHOS, SÃO PAULO
           </span>
-          <span>Uma boa mesa. Boas histórias.</span>
+          <span>COMIDA CASEIRA · TRADIÇÃO DESDE 1991</span>
           <ExternalLink href={business.instagram}>
             <Camera size={13} /> Instagram <ArrowUpRight size={12} />
           </ExternalLink>
@@ -156,7 +181,14 @@ export default function Layout({ path, children, onOrder, order, onClose }) {
       <footer className="site-footer">
         <div className="shell footer-grid">
           <div className="footer-welcome">
-            <span className="eyebrow">RESTAURANTE INDEPENDÊNCIA</span>
+            <div className="footer-original-logo">
+              <img
+                src="/images/logo-original.png"
+                width="250"
+                height="223"
+                alt="Restaurante Independência — logo original"
+              />
+            </div>
             <h2>
               Bom te ter
               <br />

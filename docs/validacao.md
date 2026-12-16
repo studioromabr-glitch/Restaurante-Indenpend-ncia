@@ -56,3 +56,11 @@ Oito testes passaram, incluindo o novo teste de abertura direta das páginas, t�
 No navegador foram conferidos o layout desktop de 1280 pixels, o menu e todas as páginas em 390 pixels e páginas internas em 320 pixels, sem rolagem horizontal nas telas verificadas. Também foram testados o recarregamento de `/cardapio`, a indicação da página atual, o redirecionamento do antigo `/#cardapio-do-dia`, a abertura do diálogo de pedido e o fechamento por Escape. A página de história não contém as seções da antiga landing page. A página inicial contém apenas apresentação e acessos às demais páginas.
 
 O visual passou a usar fundo creme, verde oliva, títulos grandes, fotografia retangular e navegação compartilhada. A logo original, os dados comerciais, a API, os arquivos privados e os preços cadastrados não foram substituídos. O build passou e não foram observados erros de execução na navegação pública conferida.
+
+## Aplicação da identidade visual
+
+A revisão seguinte trouxe café escuro, dourado, creme e terracota, a partir da logo original e da captura das publicações fornecidas pelo cliente. A logo ganhou destaque no cabeçalho e no rodapé; foram adicionados talheres decorativos, molduras, uma faixa de tradição e mais presença das fotografias ilustrativas. O cardápio segue vindo da API e não recebeu pratos ou preços fictícios.
+
+O build de produção passou. No navegador foram conferidas as cinco páginas em desktop e em 390 pixels, incluindo os links do menu móvel. Em 320 pixels foram conferidas Início, Cardápio e Contato. As larguras medidas ficaram dentro da área disponível; a abertura, as margens e a galeria também foram conferidas visualmente. A janela de pedido abriu e fechou por Escape, e não foram encontrados erros no console observado. A configuração temporária da largura foi removida ao finalizar.
+
+O painel aberto pelo usuário não foi recarregado nem editado nesta revisão. O backend e os arquivos privados de dados não foram alterados.

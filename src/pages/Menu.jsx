@@ -35,6 +35,41 @@ export default function MenuPage({ onOrder }) {
       <div className="menu-page-content">
         <DailyMenu todayLink={todayLink} onOrder={onOrder} />
       </div>
+      <section
+        className="kitchen-gallery shell"
+        aria-labelledby="kitchen-gallery-title"
+      >
+        <div>
+          <span className="eyebrow">UM POUCO DO NOSSO TEMPERO</span>
+          <h2 id="kitchen-gallery-title">
+            Comida de verdade.
+            <br />
+            <em>Do nosso jeito.</em>
+          </h2>
+        </div>
+        <div className="kitchen-gallery-grid">
+          {[
+            { src: "comida-caseira.webp", label: "Da panela" },
+            { src: "frango-grelhado.webp", label: "Grelhados" },
+            { src: "salada.webp", label: "Saladas" },
+          ].map((photo) => (
+            <figure key={photo.src}>
+              <img
+                src={`/images/${photo.src}`}
+                alt={`Imagem ilustrativa: ${photo.label}`}
+                width="1536"
+                height="1024"
+                loading="lazy"
+              />
+              <figcaption>{photo.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p>
+          Imagens ilustrativas. Confira as opções disponíveis no cardápio do
+          dia.
+        </p>
+      </section>
       <NextPage
         eyebrow="PREFERE LEVAR COM VOCÊ?"
         title={
