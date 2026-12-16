@@ -1,0 +1,34 @@
+# Validação da primeira versão
+
+Verificação em 16/12/2026, no Windows, com a versão de produção servida localmente pelo Vite.
+
+## Compilação e dependências
+
+- Instalação pelo arquivo de lock com `npm ci`.
+- `npm run build` concluído.
+- `git diff --cached --check` conferido antes do commit.
+- A instalação informou zero vulnerabilidades conhecidas no conjunto de dependências instalado.
+- O empacotador emite dois avisos sobre a diretiva `use client` do Lucide. Este projeto é executado inteiramente no cliente; os avisos não impedem o build nem o funcionamento observado.
+
+## Navegador
+
+| Cenário                                         | Resultado                                                                                                                                     |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Desktop de 1280 pixels                          | Layout em colunas, uma única H1, imagens carregadas e ausência de rolagem horizontal                                                          |
+| Tablet de 768 pixels                            | Layout adaptado e largura da página dentro da área disponível                                                                                 |
+| Celulares de 390 e 320 pixels                   | Menu móvel, composição adaptada e ausência de rolagem horizontal após o ajuste da faixa decorativa                                            |
+| Filtros Todos / Da panela / Grelhados / Saladas | Lista alterna entre os três pratos e a opção correspondente a cada categoria                                                                  |
+| Consulta de um prato                            | Janela abre com o nome do prato nas observações                                                                                               |
+| Quantidade e tipo de refeição                   | Alterações aparecem na mensagem preparada                                                                                                     |
+| Abertura do WhatsApp                            | Página do WhatsApp reconheceu o restaurante no número `551938696000` e exibiu a mensagem de teste com tipo, quantidade e observações corretos |
+| Fechar janela e tecla Escape                    | Janela fecha; o foco retorna ao botão que a abriu                                                                                             |
+| Menu móvel                                      | Abre, fecha e se recolhe após a navegação                                                                                                     |
+| Perguntas frequentes                            | Resposta de retirada abre ao selecionar a pergunta                                                                                            |
+| Contatos                                        | Links de telefone, perfil e rota apontam para os destinos documentados                                                                        |
+| Console observado                               | Sem erros ou avisos de execução na sessão conferida                                                                                           |
+
+Nenhuma mensagem foi enviada ao restaurante. A validação do WhatsApp terminou na página com a mensagem preenchida; não foi acionado o envio no aplicativo.
+
+## Limites desta revisão
+
+A revisão usa o navegador disponível nesta sessão e não substitui testes em aparelhos físicos, Safari e demais navegadores. Não foi feita auditoria completa de conformidade WCAG. A tabela de pratos, os preços, o horário de abertura e as condições comerciais ainda dependem da confirmação do restaurante, conforme o README e a análise.
